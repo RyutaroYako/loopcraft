@@ -288,10 +288,7 @@ describe("変数の一覧", () => {
     await userEvent.fill(search(), "売上");
     await expect.poll(() => rows().length).toBe(1);
     await expect.element(page.getByText("原因 1 ・ 結果 2")).toBeVisible();
-    await page
-      .getByRole("tabpanel")
-      .getByRole("button", { name: /^売上/ })
-      .click();
+    await page.getByRole("tabpanel").getByRole("button", { name: /^売上/ }).click();
     await expect.element(inspectorGroup("変数")).toBeVisible();
     await expect.element(field("名前")).toHaveValue("売上");
     expect(panel().querySelector('[aria-current="true"]')).not.toBeNull();
