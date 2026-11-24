@@ -17,7 +17,8 @@ catalog:
   lightningcss: 1.33.0
   modern-screenshot: 4.7.0
   reka-ui: 2.11.0
-  typescript: 7.1.0-beta
+  # tsrs を最新にせず vite-plus が同梱する版に揃えるのは、vp check と check:vue で別の版の checker が型を見ないようにするため
+  tsrs: 7.1.0-beta.tsrs4
   valibot: 1.5.0
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plus: 1.8.0

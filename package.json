@@ -12,7 +12,6 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "typescript": "catalog:",
     "valibot": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
