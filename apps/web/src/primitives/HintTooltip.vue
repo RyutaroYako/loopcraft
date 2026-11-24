@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { TooltipContent, TooltipPortal, TooltipRoot, TooltipTrigger } from "reka-ui";
 
-const { text, disabled = false } = defineProps<{ text: string; disabled?: boolean }>();
+const { text, disabled } = defineProps<{ text: string; disabled?: boolean }>();
 
 defineSlots<{ default: () => unknown }>();
 

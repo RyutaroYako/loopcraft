@@ -33,14 +33,30 @@ function onKeyDown(event: KeyboardEvent) {
   // 廃止予定の keyCode も見るのは、Safari では確定の Enter が変換の終わりの後に届き、isComposing が false になるため
   if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
   event.preventDefault();
+  send();
+}
+
+function send() {
   emit("prompt:send");
+}
+
+function stop() {
+  emit("agent:stop");
+}
+
+function excludeSelection() {
+  emit("update:withSelection", false);
+}
+
+function onInput(event: Event) {
+  emit("update:draft", (event.currentTarget as HTMLTextAreaElement).value);
 }
 
 defineExpose({ focus: () => input.value?.focus() });
 </script>
 
 <template>
-  <form class="agent-prompt-form" @submit.prevent="() => emit('prompt:send')">
+  <form class="agent-prompt-form" @submit.prevent="send">
     <div v-if="selection && withSelection && !busy" class="selection-area">
       <span class="selection-label">選んでいる{{ SELECTION_KIND_TEXT[selection.kind] }}</span>
       <span class="selection-badge">
@@ -49,7 +65,7 @@ defineExpose({ focus: () => input.value?.focus() });
           <IconButton
             class="remove-selection-button"
             :aria-label="`${selection.label}を指示に含めない`"
-            @click="() => emit('update:withSelection', false)"
+            @click="excludeSelection"
           >
             <SvgIcon name="close" />
           </IconButton>
@@ -69,7 +85,7 @@ defineExpose({ focus: () => input.value?.focus() });
       :placeholder="
         busy ? '終わるまで待つか、停止してください' : 'Enter で送る、Shift+Enter で改行'
       "
-      @input="(event) => emit('update:draft', (event.currentTarget as HTMLTextAreaElement).value)"
+      @input="onInput"
       @keydown="onKeyDown"
     />
     <div class="action-area">
@@ -77,7 +93,7 @@ defineExpose({ focus: () => input.value?.focus() });
         <span class="legend-badge" aria-hidden="true" />
         AI が変えた所
       </span>
-      <BaseButton v-if="running" class="stop-button" @click="() => emit('agent:stop')">
+      <BaseButton v-if="running" class="stop-button" @click="stop">
         <SvgIcon name="stop" />
         停止
       </BaseButton>

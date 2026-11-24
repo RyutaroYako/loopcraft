@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Turn } from "@loopcraft/core/agent";
 import { nextTick, useId, useTemplateRef, watch } from "vue";
 import HintTooltip from "../primitives/HintTooltip.vue";
 import IconButton from "../primitives/IconButton.vue";
@@ -35,9 +36,34 @@ watch(
   },
 );
 
-function pick(example: string) {
-  agent.setDraft(example);
+// 引数を渡す関数をテンプレートに書かないのは、vize の vue/v-on-handler-style がメソッドの参照だけを許すため
+function pickExample(event: MouseEvent) {
+  agent.setDraft((event.currentTarget as HTMLButtonElement).value);
   form.value?.focus();
+}
+
+function closePanel() {
+  emit("panel:close");
+}
+
+function reset() {
+  void agent.reset();
+}
+
+function undo(id: string) {
+  void agent.undo(id);
+}
+
+function retry(failed: Turn) {
+  void agent.send(failed.prompt);
+}
+
+function send() {
+  void agent.send();
+}
+
+function stop() {
+  void agent.stop();
 }
 </script>
 
@@ -53,13 +79,13 @@ function pick(example: string) {
         <IconButton
           aria-label="新しい会話"
           :disabled="agent.busy.value || agent.turns.value.length === 0"
-          @click="() => void agent.reset()"
+          @click="reset"
         >
           <SvgIcon name="compose" />
         </IconButton>
       </HintTooltip>
       <HintTooltip text="閉じる">
-        <IconButton aria-label="閉じる" @click="() => emit('panel:close')">
+        <IconButton aria-label="閉じる" @click="closePanel">
           <SvgIcon name="close" />
         </IconButton>
       </HintTooltip>
@@ -73,7 +99,7 @@ function pick(example: string) {
       <h3 :id="welcomeId" class="welcome-heading">図をどう変えますか</h3>
       <ul class="example-list" aria-label="指示の例">
         <li v-for="example in EXAMPLES" :key="example" class="example-item">
-          <button type="button" class="example-button" @click="() => pick(example)">
+          <button type="button" class="example-button" :value="example" @click="pickExample">
             {{ example }}
           </button>
         </li>
@@ -88,8 +114,8 @@ function pick(example: string) {
         :key="turn.id"
         :turn
         :latest="index === agent.turns.value.length - 1"
-        @turn:undo="(id) => void agent.undo(id)"
-        @turn:retry="(failed) => void agent.send(failed.prompt)"
+        @turn:undo="undo"
+        @turn:retry="retry"
       />
     </div>
 
@@ -103,8 +129,8 @@ function pick(example: string) {
       :touched="agent.touched.value !== undefined"
       @update:draft="agent.setDraft"
       @update:with-selection="agent.setWithSelection"
-      @prompt:send="() => void agent.send()"
-      @agent:stop="() => void agent.stop()"
+      @prompt:send="send"
+      @agent:stop="stop"
     />
   </aside>
 </template>

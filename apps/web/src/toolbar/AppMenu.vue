@@ -22,6 +22,10 @@ import BrandWordmark from "./BrandWordmark.vue";
 const { theme } = defineProps<{ theme: Theme }>();
 
 const open = ref(false);
+
+function chooseTheme(value: unknown) {
+  theme.choose(value as ThemeChoice);
+}
 </script>
 
 <template>
@@ -49,7 +53,7 @@ const open = ref(false);
               class="theme-group"
               aria-label="テーマ"
               :model-value="theme.choice.value"
-              @update:model-value="(value) => theme.choose(value as ThemeChoice)"
+              @update:model-value="chooseTheme"
             >
               <DropdownMenuRadioItem
                 v-for="option in THEME_OPTIONS"

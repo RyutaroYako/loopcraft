@@ -24,7 +24,7 @@ defineOptions({ inheritAttrs: false });
 defineSlots<{
   default: () => unknown;
   footer: () => unknown;
-  "footer-start"?: () => unknown;
+  footerStart?: () => unknown;
 }>();
 
 const slots = useSlots();
@@ -78,8 +78,8 @@ defineExpose({ close });
             <slot />
           </div>
           <div class="dialog-foot">
-            <template v-if="slots['footer-start']">
-              <slot name="footer-start" />
+            <template v-if="slots.footerStart">
+              <slot name="footerStart" />
               <span class="footer-spacer" />
             </template>
             <slot name="footer" />

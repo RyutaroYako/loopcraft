@@ -5,8 +5,8 @@ import { VisuallyHidden } from "reka-ui";
 import { UNNAMED } from "../editor/boxes.ts";
 import { injectEditor } from "../editor/useEditor.ts";
 import EmptyMessage from "./EmptyMessage.vue";
-import ListRow from "./ListRow.vue";
 import RowList from "./RowList.vue";
+import VariableListItem from "./VariableListItem.vue";
 
 const { hidden } = defineProps<{ hidden: boolean }>();
 
@@ -68,22 +68,19 @@ function onSearch(event: Event) {
         placeholder="名前で絞り込む"
         :value="query"
         @input="onSearch"
-      />
+      >
     </label>
     <RowList v-if="visible.length > 0">
-      <ListRow
+      <VariableListItem
         v-for="(variable, index) in visible"
         :key="variable.id"
-        :active="selectedId === variable.id"
+        :variable
         :index
-        @click:row="() => choose(variable.id)"
-      >
-        <template #title>{{ variable.label || UNNAMED }}</template>
-        <template #route>
-          原因 {{ degrees.get(variable.id)?.causes ?? 0 }} ・ 結果
-          {{ degrees.get(variable.id)?.effects ?? 0 }}
-        </template>
-      </ListRow>
+        :active="selectedId === variable.id"
+        :causes="degrees.get(variable.id)?.causes ?? 0"
+        :effects="degrees.get(variable.id)?.effects ?? 0"
+        @click:row="choose"
+      />
     </RowList>
     <EmptyMessage v-else>
       <p>

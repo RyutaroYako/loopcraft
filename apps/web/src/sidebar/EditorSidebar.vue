@@ -13,6 +13,14 @@ const editor = injectEditor();
 const selection = editor.selection;
 const sheet = useBottomSheet();
 const sheetHeight = computed(() => ({ "--sheet-height": `${sheet.height.value}px` }));
+
+function revealCanvas() {
+  emit("canvas:reveal");
+}
+
+function expandSheet() {
+  sheet.setSize("half");
+}
 </script>
 
 <!-- 狭い画面用に別の部品を作らないのは、中身も状態も同じで、並べ方だけが違うため -->
@@ -26,7 +34,7 @@ const sheetHeight = computed(() => ({ "--sheet-height": `${sheet.height.value}px
   >
     <SheetHandle :sheet />
     <!-- 詳細を一覧の上に置かないのは、選んで詳細が出たときに一覧が下へずれ、押した行がカーソルの下から動くため -->
-    <ListTabs @canvas:reveal="() => emit('canvas:reveal')" />
+    <ListTabs @canvas:reveal="revealCanvas" />
     <!--
       狭い画面で包みを残さないのは、上端の操作バーをシート全体のスクロールに対して貼り付けるため。
       選んだときにシートを上げないのは、動かそうと触れた変数や、その行き先がシートの下に隠れるため
@@ -35,7 +43,7 @@ const sheetHeight = computed(() => ({ "--sheet-height": `${sheet.height.value}px
       <SelectionBar
         :selection
         :expandable="sheet.size.value === 'peek'"
-        @click:expand="() => sheet.setSize('half')"
+        @click:expand="expandSheet"
       />
       <InspectorPanel />
     </div>

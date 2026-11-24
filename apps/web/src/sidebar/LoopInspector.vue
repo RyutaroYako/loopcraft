@@ -29,6 +29,14 @@ function update(patch: Parameters<typeof edit.updateLoop>[2], key?: string) {
   editor.commit(edit.updateLoop(editor.diagram.value, id, patch), key);
 }
 
+function updateName(name: string) {
+  update({ name }, `name:${id}`);
+}
+
+function updateDescription(description: string) {
+  update({ description: description || undefined }, `description:${id}`);
+}
+
 function resetMarker() {
   update({ marker: undefined });
   // 戻さないと、押したボタンが消えてフォーカスが失われる
@@ -44,7 +52,7 @@ function resetMarker() {
     :value="loop?.name ?? ''"
     placeholder="例: 成長エンジン"
     :readonly="!editor.editable"
-    @update:value="(name) => update({ name }, `name:${id}`)"
+    @update:value="updateName"
   />
   <TextField
     name="loop-description"
@@ -53,9 +61,7 @@ function resetMarker() {
     placeholder="このループが何を引き起こすか"
     multiline
     :readonly="!editor.editable"
-    @update:value="
-      (description) => update({ description: description || undefined }, `description:${id}`)
-    "
+    @update:value="updateDescription"
   />
   <div class="route-field">
     <FieldLabel>経路</FieldLabel>

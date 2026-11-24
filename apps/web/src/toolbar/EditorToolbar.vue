@@ -30,6 +30,18 @@ defineSlots<{ default?: () => unknown }>();
 const editor = injectEditor();
 const diagram = editor.diagram;
 
+function openDialog(kind: DialogKind) {
+  emit("dialog:open", kind);
+}
+
+function explainStatus(status: AutosaveStatus) {
+  emit("explain:status", status);
+}
+
+function explainUnwatched(detail: string | undefined) {
+  emit("explain:unwatched", detail);
+}
+
 function setTitle(title: string) {
   editor.commit(edit.setTitle(editor.diagram.value, title), "title");
 }
@@ -49,7 +61,7 @@ function setTitle(title: string) {
         :readonly="!editor.editable"
         @update:title="setTitle"
       />
-      <FileMenu class="diagram-file-menu" @dialog:open="(kind) => emit('dialog:open', kind)" />
+      <FileMenu class="diagram-file-menu" @dialog:open="openDialog" />
     </div>
     <!-- 印をフォーカスできるようにするのは、キーボードでも説明の吹き出しを出せるようにするため -->
     <HintTooltip v-if="readonly" text="loopcraft serve --readonly で開いています">
@@ -64,8 +76,8 @@ function setTitle(title: string) {
       :status="autosave.status.value"
       :unwatched="autosave.unwatched.value"
       :store="autosave.store"
-      @explain:status="(status) => emit('explain:status', status)"
-      @explain:unwatched="(detail) => emit('explain:unwatched', detail)"
+      @explain:status="explainStatus"
+      @explain:unwatched="explainUnwatched"
     />
     <slot />
   </header>

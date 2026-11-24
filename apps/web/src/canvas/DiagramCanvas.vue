@@ -16,7 +16,7 @@ import { useCanvasNote } from "./useCanvasNote.ts";
 
 const { touched } = defineProps<{
   /** AI が足したか変えた変数と関連 */
-  touched?: { variables: ReadonlySet<string>; links: ReadonlySet<string> } | undefined;
+  touched: { variables: ReadonlySet<string>; links: ReadonlySet<string> } | undefined;
 }>();
 
 const editor = injectEditor();

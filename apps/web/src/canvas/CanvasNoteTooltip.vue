@@ -5,6 +5,10 @@ import type { CanvasNote } from "./note.ts";
 const { note } = defineProps<{ note: CanvasNote | null }>();
 
 const emit = defineEmits<{ "note:close": [] }>();
+
+function onOpenChange(open: boolean) {
+  if (!open) emit("note:close");
+}
 </script>
 
 <!--
@@ -16,7 +20,7 @@ const emit = defineEmits<{ "note:close": [] }>();
     :open="note !== null"
     :delay-duration="0"
     disable-hoverable-content
-    @update:open="(open) => !open && emit('note:close')"
+    @update:open="onOpenChange"
   >
     <TooltipTrigger as-child :reference="note?.target">
       <span class="anchor-area" aria-hidden="true" />

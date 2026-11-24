@@ -10,6 +10,8 @@ const {
   tone?: "default" | "danger";
   type?: "button" | "submit";
 }>();
+
+defineSlots<{ default: () => unknown }>();
 </script>
 
 <template>

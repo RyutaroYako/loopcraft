@@ -5,13 +5,13 @@ import FieldLabel from "./FieldLabel.vue";
 const {
   label,
   value,
-  name,
-  placeholder,
-  hint,
-  multiline = false,
-  code = false,
-  readonly = false,
-  initialFocus = false,
+  name = "",
+  placeholder = "",
+  hint = "",
+  multiline,
+  code,
+  readonly,
+  initialFocus,
 } = defineProps<{
   label: string;
   value: string;
@@ -35,6 +35,10 @@ function onInput(event: Event) {
   emit("update:value", (event.currentTarget as HTMLInputElement | HTMLTextAreaElement).value);
 }
 
+function onFocus(event: FocusEvent) {
+  emit("focus:field", event);
+}
+
 function onCompositionEnd(event: CompositionEvent) {
   emit("update:value", (event.currentTarget as HTMLInputElement | HTMLTextAreaElement).value);
 }
@@ -56,7 +60,7 @@ function onCompositionEnd(event: CompositionEvent) {
       :spellcheck="code ? false : undefined"
       @input="onInput"
       @compositionend="onCompositionEnd"
-      @focus="(event) => emit('focus:field', event)"
+      @focus="onFocus"
     />
     <input
       v-else
@@ -68,8 +72,8 @@ function onCompositionEnd(event: CompositionEvent) {
       :data-autofocus="initialFocus ? '' : undefined"
       @input="onInput"
       @compositionend="onCompositionEnd"
-      @focus="(event) => emit('focus:field', event)"
-    />
+      @focus="onFocus"
+    >
     <FieldHint v-if="hint">{{ hint }}</FieldHint>
   </label>
 </template>

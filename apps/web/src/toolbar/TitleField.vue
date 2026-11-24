@@ -31,7 +31,7 @@ function onCompositionEnd(event: CompositionEvent) {
       placeholder="無題のシステム図"
       @input="onInput"
       @compositionend="onCompositionEnd"
-    />
+    >
   </label>
 </template>
 

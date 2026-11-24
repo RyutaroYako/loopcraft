@@ -24,6 +24,10 @@ function close() {
   dialog.value?.close();
 }
 
+function onClosed() {
+  emit("dialog:close");
+}
+
 function onInput(value: string) {
   text.value = value;
   errors.value = [];
@@ -49,7 +53,7 @@ async function openFile() {
 </script>
 
 <template>
-  <ModalDialog ref="dialog" title="JSON を読み込む" @dialog:close="() => emit('dialog:close')">
+  <ModalDialog ref="dialog" title="JSON を読み込む" @dialog:close="onClosed">
     <form :id="formId" @submit.prevent="submit">
       <TextField
         initial-focus
@@ -62,7 +66,7 @@ async function openFile() {
       />
     </form>
     <DialogError v-if="errors.length > 0" title="読み込めませんでした" :errors />
-    <template #footer-start>
+    <template #footerStart>
       <BaseButton variant="ghost" @click="openFile">
         <SvgIcon name="open" />
         ファイルから選ぶ

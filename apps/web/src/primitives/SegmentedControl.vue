@@ -5,7 +5,7 @@ const {
   options,
   value,
   size = "small",
-  disabled = false,
+  disabled,
 } = defineProps<{
   options: readonly { value: T; label: string }[];
   value: T | undefined;
@@ -16,6 +16,10 @@ const {
 const emit = defineEmits<{ "update:value": [value: T] }>();
 
 defineSlots<{ icon?: (props: { value: T }) => unknown }>();
+
+function onValueChange(next: unknown) {
+  emit("update:value", next as T);
+}
 </script>
 
 <template>
@@ -26,7 +30,7 @@ defineSlots<{ icon?: (props: { value: T }) => unknown }>();
     orientation="horizontal"
     :data-size="size"
     :style="{ '--segment-count': options.length }"
-    @update:model-value="(next) => emit('update:value', next as T)"
+    @update:model-value="onValueChange"
   >
     <RadioGroupItem
       v-for="option in options"

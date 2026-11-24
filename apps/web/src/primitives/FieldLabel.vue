@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const { as = "span" } = defineProps<{ as?: "span" | "p" | "legend" }>();
+
+defineSlots<{ default: () => unknown }>();
 </script>
 
 <template>

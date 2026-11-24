@@ -5,7 +5,7 @@ import SvgIcon from "./SvgIcon.vue";
 
 const {
   copy,
-  disabled = false,
+  disabled,
   label = "コピー",
 } = defineProps<{
   copy: () => Promise<void>;
