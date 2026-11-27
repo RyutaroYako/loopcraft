@@ -8,7 +8,7 @@ export default defineConfig({
   vue: {
     linter: { preset: "opinionated" },
     // 既定の並べ替えを使わないのは、class を先頭に置く書き方が崩れ、属性の順で読める役割が分からなくなるため
-    formatter: { attributeSortOrder: "as-written", selfCloseVoidElements: false },
+    formatter: { attributeSortOrder: "as-written" },
   },
   css: { transformer: "lightningcss" },
   test: {
