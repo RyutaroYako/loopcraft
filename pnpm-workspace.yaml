@@ -9,11 +9,11 @@ savePrefix: ""
 
 catalog:
   "@resvg/resvg-js": 2.6.2
-  "@types/node": 26.6.6
+  "@types/node": 26.6.11
   # vitest と @vitest/* を最新にせず vite-plus が同梱する版に揃えるのは、ずれるとカバレッジの実行が止まるため
   "@vitest/browser-playwright": 5.1.1
   "@vitest/coverage-v8": 5.1.1
-  "@vizejs/vite-plugin": 0.791.0
+  "@vizejs/vite-plugin": 0.797.0
   lightningcss: 1.33.0
   modern-screenshot: 4.7.0
   reka-ui: 2.11.0
@@ -23,7 +23,7 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plus: 1.8.0
   vitest: 5.1.1
-  vize: 0.791.0
+  vize: 0.797.0
   vue: 3.5.46
 
 overrides:
@@ -37,27 +37,3 @@ peerDependencyRules:
   allowedVersions:
     vite: "*"
     vitest: "*"
-
-minimumReleaseAgeExclude:
-  - "@vizejs/native-darwin-arm64@0.791.0"
-  - "@vizejs/native-darwin-x64@0.791.0"
-  - "@vizejs/native-linux-arm64-gnu@0.791.0"
-  - "@vizejs/native-linux-arm64-musl@0.791.0"
-  - "@vizejs/native-linux-x64-gnu@0.791.0"
-  - "@vizejs/native-linux-x64-musl@0.791.0"
-  - "@vizejs/native-win32-arm64-msvc@0.791.0"
-  - "@vizejs/native-win32-x64-msvc@0.791.0"
-  - "@vizejs/native@0.791.0"
-  - "@vizejs/unplugin@0.791.0"
-  - "@vizejs/vite-plugin@0.791.0"
-  - vize@0.791.0
-  - "@voidzero-dev/vite-plus-core@8.3.8001"
-  - "@voidzero-dev/vite-plus-darwin-arm64@1.8.0"
-  - "@voidzero-dev/vite-plus-darwin-x64@1.8.0"
-  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.8.0"
-  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.8.0"
-  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.8.0"
-  - "@voidzero-dev/vite-plus-linux-x64-musl@1.8.0"
-  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.8.0"
-  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.8.0"
-  - vite-plus@1.8.0
