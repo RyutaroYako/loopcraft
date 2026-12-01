@@ -4,6 +4,7 @@ import { estimateNodeSizes } from "@loopcraft/core/geometry";
 import { renderSvg } from "@loopcraft/core/render";
 import type { Theme } from "@loopcraft/core/render";
 import type { Context } from "../context.ts";
+import { BUNDLED_FONT_FILES } from "../fonts.ts";
 import { isFailure, loadDiagram, locate } from "../load.ts";
 import { done, failure, usageError } from "../outcome.ts";
 import type { Outcome } from "../outcome.ts";
@@ -81,7 +82,9 @@ export async function render(
  */
 async function svgToPng(svg: string, scale: number): Promise<Uint8Array> {
   const { Resvg } = await import("@resvg/resvg-js");
-  const font = { loadSystemFonts: true, defaultFontFamily: "Noto Sans CJK JP" };
+  // 英数字をシステムのフォントに任せないのは、図が指す Geist が無い環境では文字ごとに代わりを探し、
+  // 環境によって描けない字形を引くため。日本語は大きくなるので同梱せず、システムのフォントで描く
+  const font = { loadSystemFonts: true, fontFiles: BUNDLED_FONT_FILES, defaultFontFamily: "Geist" };
   const unreadable = findUnreadable(
     charactersIn(svg),
     (probe) => new Resvg(probe, { font }).render().pixels,

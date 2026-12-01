@@ -23,7 +23,8 @@
     "loopcraft": "./dist/cli.mjs"
   },
   "files": [
-    "dist"
+    "dist",
+    "fonts"
   ],
   "type": "module",
   "scripts": {
