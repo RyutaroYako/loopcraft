@@ -54,6 +54,7 @@ jobs:
           node-version-file: .node-version
           cache: true
       - run: vp run -r build
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - name: Smoke test the packed CLI
         run: |
           (cd apps/cli && pnpm pack --pack-destination "$RUNNER_TEMP")
