@@ -8,8 +8,7 @@
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
-    "check:vue": "tsrs --runExternalCode --noEmit -p tsconfig.app.json",
-    "lint:vue": "vize lint src --max-warnings 0"
+    "check": "tsrs --runExternalCode --noEmit -p tsconfig.app.json && vize lint src --max-warnings 0"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.0",

@@ -5,6 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "check": "vp check && vp run @loopcraft/web#check",
     "dev": "vp run @loopcraft/web#dev",
     "gen:schema": "vp run @loopcraft/core#gen:schema",
     "release": "node scripts/release-preflight.ts && vp run loopcraft#release"
