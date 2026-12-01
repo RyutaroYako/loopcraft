@@ -26,6 +26,15 @@ catalog:
   vize: 0.818.0
   vue: 3.5.46
 
+# vize の optional な依存でも TypeScript 7 を入れないのは、それを使う vize check を動かさず、型は tsrs で見るため
+ignoredOptionalDependencies:
+  - "@typescript/typescript-darwin-arm64"
+  - "@typescript/typescript-darwin-x64"
+  - "@typescript/typescript-linux-arm64"
+  - "@typescript/typescript-linux-x64"
+  - "@typescript/typescript-win32-arm64"
+  - "@typescript/typescript-win32-x64"
+
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
