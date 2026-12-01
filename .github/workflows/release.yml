@@ -35,8 +35,6 @@ jobs:
         id: plan
         run: node scripts/release-plan.ts
       - run: vp run check
-      # Playwright の --with-deps でなくフォントだけを入れるのは、ブラウザはランナーの Chrome を使い、PNG を作るテストに要るのは日本語のフォントだけのため
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - run: vp test run --coverage
       # catalog: と workspace: を解決するため、npm ではなく pnpm で固める
       - name: Pack

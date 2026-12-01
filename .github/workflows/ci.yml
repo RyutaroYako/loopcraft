@@ -36,8 +36,6 @@ jobs:
         with:
           node-version-file: .node-version
           cache: true
-      # Playwright の --with-deps でなくフォントだけを入れるのは、ブラウザはランナーの Chrome を使い、PNG を作るテストに要るのは日本語のフォントだけのため
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - name: Test with coverage
         id: test
         run: vp test run --coverage
@@ -54,7 +52,6 @@ jobs:
           node-version-file: .node-version
           cache: true
       - run: vp run -r build
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - name: Smoke test the packed CLI
         run: |
           (cd apps/cli && pnpm pack --pack-destination "$RUNNER_TEMP")

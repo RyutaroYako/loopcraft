@@ -1,10 +1,31 @@
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
 import { createWorkspace, writeSample } from "../testing/fixtures.ts";
 import { charactersIn, findUnreadable, render } from "./render.ts";
 
 const options = { format: "text" as const, theme: "light" as const, scale: 2 };
+
+const LATIN_DIAGRAM = {
+  version: 1,
+  title: "Growth",
+  variables: [
+    { id: "sales", label: "Sales", position: { x: 113, y: 0 } },
+    { id: "staff", label: "Staff", position: { x: -113, y: 0 } },
+  ],
+  links: [
+    { id: "sales_staff", from: "sales", to: "staff", polarity: "+", delay: true },
+    { id: "staff_sales", from: "staff", to: "sales", polarity: "+" },
+  ],
+  loops: [
+    {
+      id: "growth",
+      name: "Growth",
+      links: ["sales_staff", "staff_sales"],
+      marker: { x: 55, y: 104 },
+    },
+  ],
+};
 
 describe("render", () => {
   it("-o を省くと SVG を標準出力に出す", async () => {
@@ -50,9 +71,10 @@ describe("render", () => {
     });
   });
 
+  // 見本の図を使わないのは、日本語のフォントが無い環境（CI のランナーなど）では描けず、PNG を作る経路を確かめられないため
   it("実際の PNG を作れる", async () => {
     const { context } = await createWorkspace();
-    await writeSample(context.cwd);
+    await writeFile(join(context.cwd, "diagram.json"), JSON.stringify(LATIN_DIAGRAM));
     expect(
       await render("diagram.json", { ...options, output: "real.png", scale: 1 }, context),
     ).toEqual({ kind: "done" });
