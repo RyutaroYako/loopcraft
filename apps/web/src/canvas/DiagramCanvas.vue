@@ -14,9 +14,10 @@ import InlineLabelEditor from "./InlineLabelEditor.vue";
 import { useCanvasGestures } from "./useCanvasGestures.ts";
 import { useCanvasNote } from "./useCanvasNote.ts";
 
-const { touched } = defineProps<{
+// required にしないのは、無いことを undefined で表しており、required だと Vue が undefined を型違いとして警告するため
+const { touched = undefined } = defineProps<{
   /** AI が足したか変えた変数と関連 */
-  touched?: { variables: ReadonlySet<string>; links: ReadonlySet<string> } | undefined;
+  touched?: { variables: ReadonlySet<string>; links: ReadonlySet<string> };
 }>();
 
 const editor = injectEditor();

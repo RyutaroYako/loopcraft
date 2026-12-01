@@ -69,6 +69,18 @@ function closeDialog() {
   dialog.value = null;
 }
 
+function setAgentOpen(open: boolean) {
+  if (agent) agent.open.value = open;
+}
+
+function closeAgentPanel() {
+  setAgentOpen(false);
+}
+
+function stopAgent() {
+  void agent?.stop();
+}
+
 function onKeyDown(event: KeyboardEvent) {
   // メニューの側で伝播を止めないのは、メニューを Escape で閉じる処理も window で受けるため
   if (dialog.value !== null || isInMenu(event.target)) return;
@@ -162,11 +174,18 @@ onMounted(() => {
     ...(agent ? [agent.start()] : []),
   ];
   window.addEventListener("keydown", onKeyDown);
+  // 外側の div で受けないのは、役割を持たない要素にイベントを付けると支援技術から操作の対象に見えるため
+  window.addEventListener("dragover", onDragOver);
+  window.addEventListener("dragleave", onDragLeave);
+  window.addEventListener("drop", onDrop);
 });
 
 onUnmounted(() => {
   for (const stop of stops) stop();
   window.removeEventListener("keydown", onKeyDown);
+  window.removeEventListener("dragover", onDragOver);
+  window.removeEventListener("dragleave", onDragLeave);
+  window.removeEventListener("drop", onDrop);
 });
 </script>
 
@@ -174,13 +193,7 @@ onUnmounted(() => {
   <!-- 右へのスワイプで消さないのは、お知らせが画面の上の中央に出るため -->
   <ToastProvider label="お知らせ" swipe-direction="up">
     <TooltipProvider>
-      <div
-        class="app"
-        :data-dropping="dropping ? '' : undefined"
-        @dragover="onDragOver"
-        @dragleave="onDragLeave"
-        @drop="onDrop"
-      >
+      <div class="app" :data-dropping="dropping ? '' : undefined">
         <EditorToolbar
           :readonly
           :theme
@@ -193,7 +206,7 @@ onUnmounted(() => {
             v-if="agent"
             :open="agent.open.value"
             :running="agent.running.value"
-            @update:open="(open) => (agent!.open.value = open)"
+            @update:open="setAgentOpen"
           />
         </EditorToolbar>
         <!-- 狭い画面でページごとスクロールさせないのは、キャンバスのパンとページのスクロールが同じ指の操作で取り合うため -->
@@ -202,23 +215,14 @@ onUnmounted(() => {
           <AgentBanner
             v-if="agent?.running.value"
             class="agent-status-banner"
-            @agent:stop="() => void agent!.stop()"
+            @agent:stop="stopAgent"
           />
-          <AgentPanel
-            v-if="agent?.open.value"
-            :agent
-            @panel:close="() => (agent!.open.value = false)"
-          />
+          <AgentPanel v-if="agent?.open.value" :agent @panel:close="closeAgentPanel" />
           <!-- 消さずに隠すのは、AI のパネルを閉じたときに、一覧のタブやスクロール位置を戻すため -->
           <EditorSidebar v-show="!agent?.open.value" @canvas:reveal="revealCanvas" />
         </main>
         <!-- key で作り直すのは、別のお知らせに替わったときに、出てくる動きと消えるまでの時間を付け直すため -->
-        <NoticeBanner
-          v-if="notice"
-          :key="noticeKey"
-          :notice
-          @notice:close="(closed) => editor.dismissNotice(closed)"
-        />
+        <NoticeBanner v-if="notice" :key="noticeKey" :notice @notice:close="editor.dismissNotice" />
         <ImportDialog v-if="dialog === 'import'" @dialog:close="closeDialog" />
         <ExportDialog v-if="dialog === 'export'" @dialog:close="closeDialog" />
         <ScreenshotDialog v-if="dialog === 'screenshot'" :capture @dialog:close="closeDialog" />

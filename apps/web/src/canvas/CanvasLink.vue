@@ -57,6 +57,10 @@ function showNote(event: Event, immediate: boolean) {
   }
 }
 
+function onPointerEnter(event: PointerEvent) {
+  showNote(event, false);
+}
+
 function hideNote(event: Event) {
   if (event.currentTarget instanceof Element) emit("note:hide", event.currentTarget);
 }
@@ -99,7 +103,7 @@ function onKeyDown(event: KeyboardEvent) {
       tabindex="0"
       :aria-label="accessibleName"
       @pointerdown="select"
-      @pointerenter="(event) => showNote(event, false)"
+      @pointerenter="onPointerEnter"
       @pointerleave="hideNote"
       @focus="onFocus"
       @blur="hideNote"

@@ -15,6 +15,14 @@ const emit = defineEmits<{
 
 const blocks = computed(() => blocksOf(turn.items));
 const elapsed = computed(() => elapsedText(turn));
+
+function retry() {
+  emit("turn:retry", turn);
+}
+
+function undo() {
+  emit("turn:undo", turn.id);
+}
 </script>
 
 <template>
@@ -60,19 +68,10 @@ const elapsed = computed(() => elapsedText(turn));
     </div>
 
     <div v-if="turn.status !== 'running'" class="result-area">
-      <BaseButton
-        v-if="turn.status === 'failed' && latest"
-        size="small"
-        @click="() => emit('turn:retry', turn)"
-      >
+      <BaseButton v-if="turn.status === 'failed' && latest" size="small" @click="retry">
         もう一度送る
       </BaseButton>
-      <BaseButton
-        v-if="turn.undoable"
-        size="small"
-        variant="ghost"
-        @click="() => emit('turn:undo', turn.id)"
-      >
+      <BaseButton v-if="turn.undoable" size="small" variant="ghost" @click="undo">
         <SvgIcon name="undo" />
         この指示の変更を取り消す
       </BaseButton>

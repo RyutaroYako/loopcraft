@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import * as edit from "@loopcraft/core/edit";
-import type { VariableId } from "@loopcraft/core/schema";
+import type { LinkId, VariableId } from "@loopcraft/core/schema";
 import { injectEditor } from "../editor/useEditor.ts";
 import TextField from "../primitives/TextField.vue";
 import { labelOf } from "../editor/labels.ts";
@@ -22,6 +22,14 @@ const related = computed(() => {
 function update(patch: Parameters<typeof edit.updateVariable>[2], key: string) {
   editor.commit(edit.updateVariable(editor.diagram.value, id, patch), `${key}:${id}`);
 }
+
+function updateLabel(label: string) {
+  update({ label }, "label");
+}
+
+function selectLink(linkId: LinkId) {
+  editor.select({ kind: "link", id: linkId });
+}
 </script>
 
 <template>
@@ -31,7 +39,7 @@ function update(patch: Parameters<typeof edit.updateVariable>[2], key: string) {
     :value="variable?.label ?? ''"
     placeholder="例: 売上"
     :readonly="!editor.editable"
-    @update:value="(label) => update({ label }, 'label')"
+    @update:value="updateLabel"
   />
   <div class="relation-columns">
     <RelationList
@@ -39,14 +47,14 @@ function update(patch: Parameters<typeof edit.updateVariable>[2], key: string) {
       empty="なし"
       :links="related.causes"
       :label-of="(link) => labelOf(editor, link.from)"
-      @select:link="(linkId) => editor.select({ kind: 'link', id: linkId })"
+      @select:link="selectLink"
     />
     <RelationList
       title="結果"
       empty="なし"
       :links="related.effects"
       :label-of="(link) => labelOf(editor, link.to)"
-      @select:link="(linkId) => editor.select({ kind: 'link', id: linkId })"
+      @select:link="selectLink"
     />
   </div>
 </template>

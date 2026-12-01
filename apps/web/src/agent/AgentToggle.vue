@@ -5,14 +5,14 @@ import SvgIcon from "../primitives/SvgIcon.vue";
 const { open, running } = defineProps<{ open: boolean; running: boolean }>();
 
 const emit = defineEmits<{ "update:open": [open: boolean] }>();
+
+function toggle(next: boolean) {
+  emit("update:open", next);
+}
 </script>
 
 <template>
-  <Toggle
-    :model-value="open"
-    as-child
-    @update:model-value="(next: boolean) => emit('update:open', next)"
-  >
+  <Toggle :model-value="open" as-child @update:model-value="toggle">
     <button type="button" class="agent-toggle">
       <SvgIcon name="spark" />
       <span class="label-text">AI</span>

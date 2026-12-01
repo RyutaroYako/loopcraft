@@ -20,6 +20,18 @@ const emit = defineEmits<{ "dialog:open": [kind: DialogKind] }>();
 const editor = injectEditor();
 const diagram = editor.diagram;
 const open = ref(false);
+
+function openImport() {
+  emit("dialog:open", "import");
+}
+
+function openScreenshot() {
+  emit("dialog:open", "screenshot");
+}
+
+function openExport() {
+  emit("dialog:open", "export");
+}
 </script>
 
 <template>
@@ -43,7 +55,7 @@ const open = ref(false);
                 <SvgIcon name="file" />
                 新規
               </DropdownMenuItem>
-              <DropdownMenuItem class="action-item" @select="() => emit('dialog:open', 'import')">
+              <DropdownMenuItem class="action-item" @select="openImport">
                 <SvgIcon name="open" />
                 JSON を読み込む
               </DropdownMenuItem>
@@ -52,7 +64,7 @@ const open = ref(false);
             <DropdownMenuItem
               class="action-item"
               :disabled="diagram.variables.length === 0"
-              @select="() => emit('dialog:open', 'screenshot')"
+              @select="openScreenshot"
             >
               <SvgIcon name="image" />
               画像を書き出す
@@ -60,7 +72,7 @@ const open = ref(false);
             <DropdownMenuItem
               class="action-item"
               :aria-keyshortcuts="mod === '⌘' ? 'Meta+S' : 'Control+S'"
-              @select="() => emit('dialog:open', 'export')"
+              @select="openExport"
             >
               <SvgIcon name="save" />
               JSON を書き出す

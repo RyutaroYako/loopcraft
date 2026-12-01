@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { TooltipContent, TooltipPortal, TooltipRoot, TooltipTrigger } from "reka-ui";
 import type { CanvasNote } from "./note.ts";
 
 const { note } = defineProps<{ note: CanvasNote | null }>();
 
 const emit = defineEmits<{ "note:close": [] }>();
+
+const label = computed(() => [note?.title, note?.text].filter(Boolean).join(" "));
+
+function onOpenChange(open: boolean) {
+  if (!open) emit("note:close");
+}
 </script>
 
 <!--
@@ -16,14 +23,21 @@ const emit = defineEmits<{ "note:close": [] }>();
     :open="note !== null"
     :delay-duration="0"
     disable-hoverable-content
-    @update:open="(open) => !open && emit('note:close')"
+    @update:open="onOpenChange"
   >
     <TooltipTrigger as-child :reference="note?.target">
       <span class="anchor-area" aria-hidden="true" />
     </TooltipTrigger>
     <TooltipPortal>
-      <!-- 自分の div で描かせるのは、reka-ui の要素には scoped の印が付かず、スタイルが当たらないため -->
-      <TooltipContent as-child side="bottom" :side-offset="8" :collision-padding="8">
+      <!-- 自分の div で描かせるのは、reka-ui の要素には scoped の印が付かず、スタイルが当たらないため。
+        読み上げる文を中身から取らせないのは、reka-ui 2.12 が中身を遅れて描き、取った文が空になるため -->
+      <TooltipContent
+        as-child
+        side="bottom"
+        :aria-label="label"
+        :side-offset="8"
+        :collision-padding="8"
+      >
         <div class="canvas-note-tooltip">
           <p v-if="note?.title" class="title-text">{{ note.title }}</p>
           <p v-if="note?.text" class="body-text">{{ note.text }}</p>

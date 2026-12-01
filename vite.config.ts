@@ -1,5 +1,9 @@
 import { defineConfig } from "vite-plus";
 
+// lint.options でなく環境変数で渡すのは、tsrs-lint に --runExternalCode を渡す設定項目が Oxlint にまだ無いため
+// (voidzero-dev/vite-plus#3476)
+process.env.TSRS_LINT_RUN_EXTERNAL_CODE = "1";
+
 export default defineConfig({
   run: {
     tasks: {
@@ -13,8 +17,10 @@ export default defineConfig({
     },
   },
   fmt: {
-    // packages/core/scripts/generate-json-schema.ts の生成物
-    ignorePatterns: ["packages/core/loopcraft.schema.json"],
+    ignorePatterns: [
+      // packages/core/scripts/generate-json-schema.ts の生成物
+      "packages/core/loopcraft.schema.json",
+    ],
   },
   lint: {
     plugins: ["typescript", "unicorn", "oxc", "import"],

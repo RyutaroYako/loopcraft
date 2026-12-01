@@ -11,9 +11,17 @@ npx loopcraft init --sample
 npx loopcraft validate diagram.json
 npx loopcraft loops diagram.json --format md
 npx loopcraft check diagram.json --format json > /dev/null
-# PNG は resvg のネイティブモジュールを使うので、パッケージから入れた状態で確かめる
-npx loopcraft render diagram.json -o diagram.png
-head -c 8 diagram.png | od -An -c | grep -q 'P   N   G'
+# PNG は resvg のネイティブモジュールを使うので、パッケージから入れた状態で確かめる。
+# 見本の図を描かないのは、日本語のフォントが無い環境では描けず、PNG を作る経路を確かめられないため
+npx loopcraft edit latin.json - > /dev/null << 'OPS'
+{"op":"add-variable","id":"sales","label":"Sales"}
+{"op":"add-variable","id":"staff","label":"Staff"}
+{"op":"add-link","from":"sales","to":"staff","polarity":"+"}
+{"op":"add-link","from":"staff","to":"sales","polarity":"+"}
+{"op":"add-loop","through":["sales","staff"],"name":"Growth"}
+OPS
+npx loopcraft render latin.json -o latin.png
+head -c 8 latin.png | od -An -c | grep -q 'P   N   G'
 
 # npx を挟むと $! が npx になり、止めてもサーバーが残るので、直接起動する
 ./node_modules/.bin/loopcraft serve diagram.json --no-open --port 4799 > serve.log 2>&1 &

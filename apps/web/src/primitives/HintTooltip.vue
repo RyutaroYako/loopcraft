@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { TooltipContent, TooltipPortal, TooltipRoot, TooltipTrigger } from "reka-ui";
 
-const { text, disabled = false } = defineProps<{ text: string; disabled?: boolean }>();
+const { text, disabled } = defineProps<{ text: string; disabled?: boolean }>();
 
 defineSlots<{ default: () => unknown }>();
 
@@ -16,8 +16,9 @@ defineOptions({ inheritAttrs: false });
       <slot />
     </TooltipTrigger>
     <TooltipPortal>
-      <!-- 自分の div で描かせるのは、reka-ui の要素には scoped の印が付かず、スタイルが当たらないため -->
-      <TooltipContent as-child :side-offset="6" :collision-padding="8">
+      <!-- 自分の div で描かせるのは、reka-ui の要素には scoped の印が付かず、スタイルが当たらないため。
+        読み上げる文を中身から取らせないのは、reka-ui 2.12 が中身を遅れて描き、取った文が空になるため -->
+      <TooltipContent as-child :aria-label="text" :side-offset="6" :collision-padding="8">
         <div class="hint-tooltip">{{ text }}</div>
       </TooltipContent>
     </TooltipPortal>

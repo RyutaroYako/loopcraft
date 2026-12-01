@@ -12,7 +12,8 @@ export default defineConfig({
     browser: {
       enabled: true,
       headless: true,
-      provider: playwright(),
+      // CI で Playwright の Chromium を入れないのは、ランナーに Chrome が入っており、取ってくる時間が無駄になるため
+      provider: playwright(process.env.CI ? { launchOptions: { channel: "chrome" } } : {}),
       instances: [{ browser: "chromium" }],
       viewport: { width: 1280, height: 800 },
     },

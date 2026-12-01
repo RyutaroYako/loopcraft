@@ -5,9 +5,9 @@ import { SwitchRoot, SwitchThumb } from "reka-ui";
 const {
   label,
   checked,
-  name,
-  hint,
-  disabled = false,
+  name = "",
+  hint = "",
+  disabled,
 } = defineProps<{
   label: string;
   checked: boolean;
@@ -19,6 +19,10 @@ const {
 const emit = defineEmits<{ "update:checked": [checked: boolean] }>();
 
 const id = useId();
+
+function onCheckedChange(next: boolean) {
+  emit("update:checked", next);
+}
 </script>
 
 <template>
@@ -29,7 +33,7 @@ const id = useId();
       :name
       :model-value="checked"
       :disabled
-      @update:model-value="(next) => emit('update:checked', next)"
+      @update:model-value="onCheckedChange"
     >
       <SwitchThumb class="switch-thumb" />
     </SwitchRoot>

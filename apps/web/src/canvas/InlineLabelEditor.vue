@@ -59,6 +59,10 @@ function finish(how: "confirm" | "cancel" | "blur") {
   emit("edit:finish", id, how !== "blur");
 }
 
+function onBlur() {
+  finish("blur");
+}
+
 function onInput(event: Event) {
   if (!(event as InputEvent).isComposing) preview((event.currentTarget as HTMLInputElement).value);
 }
@@ -93,7 +97,7 @@ function onKeyDown(event: KeyboardEvent) {
       @input="onInput"
       @compositionend="onCompositionEnd"
       @keydown="onKeyDown"
-      @blur="() => finish('blur')"
+      @blur="onBlur"
     />
   </foreignObject>
 </template>

@@ -28,6 +28,14 @@ function choose() {
   editor.setFocusedLoop(editor.focusedLoop.value === entry.key ? null : entry.key);
 }
 
+function hover() {
+  editor.setHoveredLoop(entry.key);
+}
+
+function unhover() {
+  editor.setHoveredLoop(null);
+}
+
 function togglePin() {
   if (entry.featured) editor.unfeatureLoop(entry.featured.loop.id);
   else editor.featureLoop(entry.links);
@@ -43,8 +51,8 @@ function togglePin() {
     :data-loop-key="entry.key"
     :data-kind="entry.kind"
     @click:row="choose"
-    @pointerenter="() => editor.setHoveredLoop(entry.key)"
-    @pointerleave="() => editor.setHoveredLoop(null)"
+    @pointerenter="hover"
+    @pointerleave="unhover"
   >
     <template #leading>
       <span

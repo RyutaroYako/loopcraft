@@ -45,7 +45,7 @@ release. Add a tool name to select part of the graph. For example, run
 - `provide` / `inject` はエディタ（`injectEditor()`）だけにする。ほかは props と emit で渡す
 - ダイアログ・メニュー・タブ・ラジオ・スイッチ・お知らせ・ツールチップなど、reka-ui に部品があるものは reka-ui で組み、自前やブラウザの要素で書かない
 - 説明は `title` でなく `HintTooltip` で出す。ボタンでない要素に付けるときは `tabindex="0"` でフォーカスできるようにし、キーボードでも出せるようにする
-- `vp check` は .vue の型とテンプレートを見ないので、`vp run @loopcraft/web#check:vue` と `vp run @loopcraft/web#lint:vue`（Vize の opinionated）も通す
+- 静的解析は `vp check` でなく `vp run check` で通す。`vp check` は .vue の型とテンプレートを見ないので、`apps/web` の `check`（tsrs と Vize の opinionated）も合わせて動かす
 
 # スタイル（apps/web）
 

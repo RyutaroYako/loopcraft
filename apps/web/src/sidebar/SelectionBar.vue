@@ -22,6 +22,10 @@ const title = computed(() => {
 const deleteLabel = computed(
   () => ({ variable: "変数を削除", link: "関連を削除", loop: "注目から外す" })[selection.kind],
 );
+
+function expand() {
+  emit("click:expand");
+}
 </script>
 
 <template>
@@ -34,7 +38,7 @@ const deleteLabel = computed(
         class="expand-button"
         variant="ghost"
         size="small"
-        @click="() => emit('click:expand')"
+        @click="expand"
       >
         詳しく
       </BaseButton>

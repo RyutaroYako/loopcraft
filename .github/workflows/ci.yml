@@ -12,8 +12,20 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# 一つのジョブに並べないのは、先の段で落ちると後の段が走らず、壊れている所を一度に見られないため
 jobs:
-  ci:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version-file: .node-version
+          cache: true
+      # Vite Task のキャッシュは実行間で引き継がない。まだ実験的な機能で、どのタスクも数秒で終わり復元の手間に見合わないため
+      - run: vp run check
+
+  test:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -22,20 +34,23 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: "26"
+          node-version-file: .node-version
           cache: true
-      # Vite Task のキャッシュは実行間で引き継がない。まだ実験的な機能で、どのタスクも数秒で終わり復元の手間に見合わないため
-      - run: vp check
-      # 別に確かめるのは、vp check の型チェックが .vue の中を見ず、テンプレートの lint も持たないため
-      - run: vp run @loopcraft/web#check:vue
-      - run: vp run @loopcraft/web#lint:vue
-      - run: vp exec --filter @loopcraft/web playwright install --with-deps chromium
       - name: Test with coverage
         id: test
         run: vp test run --coverage
       - name: Coverage report
         if: always() && steps.test.outcome != 'skipped' && github.event_name == 'pull_request'
-        uses: davelosert/vitest-coverage-report-action@8f86cfb56ed6d5613ea8cdc5259f207fbfd51ece # v2.13.1
+        uses: davelosert/vitest-coverage-report-action@74c2d9210b4fc44c84d8213f61d7ec99837b7aa0 # v2.13.2
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version-file: .node-version
+          cache: true
       - run: vp run -r build
       - name: Smoke test the packed CLI
         run: |

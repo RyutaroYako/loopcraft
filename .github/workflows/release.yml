@@ -29,13 +29,12 @@ jobs:
       - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
         # 公開するものを作るジョブには、ほかの実行が書いたキャッシュを持ち込まない
         with:
-          node-version: "26"
+          node-version-file: .node-version
           cache: false
       - name: Plan the release
         id: plan
         run: node scripts/release-plan.ts
-      - run: vp check
-      - run: vp exec --filter @loopcraft/web playwright install --with-deps chromium
+      - run: vp run check
       - run: vp test run --coverage
       # catalog: と workspace: を解決するため、npm ではなく pnpm で固める
       - name: Pack

@@ -16,6 +16,10 @@ const tabs = computed(() => [
   { value: "loops" as const, label: "ループ", count: editor.loopEntries.value.length },
   { value: "variables" as const, label: "変数", count: editor.diagram.value.variables.length },
 ]);
+
+function revealCanvas() {
+  emit("canvas:reveal");
+}
 </script>
 
 <template>
@@ -35,7 +39,7 @@ const tabs = computed(() => [
       <LoopList :hidden="tab !== 'loops'" />
     </TabsContent>
     <TabsContent value="variables" as-child>
-      <VariableList :hidden="tab !== 'variables'" @canvas:reveal="() => emit('canvas:reveal')" />
+      <VariableList :hidden="tab !== 'variables'" @canvas:reveal="revealCanvas" />
     </TabsContent>
   </TabsRoot>
 </template>

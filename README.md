@@ -77,7 +77,7 @@ npx loopcraft schema               # JSON Schema を出力する
 vp install                 # 依存関係のインストール
 vp run dev                 # エディタの開発サーバー
 vp run cli serve a.json    # ソースのままの CLI を動かす（パスはリポジトリのルートから）
-vp check                   # フォーマット・lint・型チェック
+vp run check               # フォーマット・lint・型チェック（.vue を含む）
 vp test run --coverage     # テスト（カバレッジのしきい値は 90%）
 vp run -r build            # ビルド
 vp run gen:schema          # JSON Schema の再生成

@@ -4,7 +4,12 @@ import type { AutosaveStatus } from "../persistence/autosave.ts";
 import type { DocumentStore } from "../persistence/store.ts";
 import HintTooltip from "../primitives/HintTooltip.vue";
 
-const { status, unwatched, store } = defineProps<{
+// required にしないのは、無いことを undefined で表しており、required だと Vue が undefined を型違いとして警告するため
+const {
+  status,
+  unwatched = undefined,
+  store,
+} = defineProps<{
   status: AutosaveStatus;
   unwatched?: string;
   store: DocumentStore;

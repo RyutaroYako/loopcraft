@@ -48,6 +48,14 @@ const classes = computed(() => ({
   unnamed: label.value === "",
 }));
 
+function onBodyPointerDown(event: PointerEvent) {
+  emit("pointerdown:body", event, id.value);
+}
+
+function onHandlePointerDown(event: PointerEvent) {
+  emit("pointerdown:handle", event, id.value);
+}
+
 function onFocus() {
   // フォーカスと選択を別々にしないと、Delete や検査パネルがフォーカスしていない要素に効く
   if (!selected.value) editor.select({ kind: "variable", id: id.value });
@@ -89,7 +97,7 @@ function onKeyDown(event: KeyboardEvent) {
     :aria-pressed="selected"
     aria-keyshortcuts="Enter F2 ArrowUp ArrowDown ArrowLeft ArrowRight Delete"
     :data-variable-id="id"
-    @pointerdown="(event) => emit('pointerdown:body', event, id)"
+    @pointerdown="onBodyPointerDown"
     @focus="onFocus"
     @keydown="onKeyDown"
   >
@@ -110,7 +118,7 @@ function onKeyDown(event: KeyboardEvent) {
       class="connect-handle"
       aria-hidden="true"
       :transform="`translate(${box.size.width / 2} 0)`"
-      @pointerdown="(event) => emit('pointerdown:handle', event, id)"
+      @pointerdown="onHandlePointerDown"
     >
       <title>ドラッグでほかの変数につなぐ</title>
       <circle class="hit-circle" r="11" />

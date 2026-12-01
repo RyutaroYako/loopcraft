@@ -30,6 +30,14 @@ const withLegend = ref(true);
 /** 凡例を付けた画像だけを持たないのは、切り替えるたびに図を写し直すことになるため */
 let plain: Blob | undefined;
 
+function close() {
+  emit("dialog:close");
+}
+
+function setWithLegend(checked: boolean) {
+  withLegend.value = checked;
+}
+
 function fail(error: unknown) {
   shot.value = { status: "failed", error: error instanceof Error ? error.message : String(error) };
 }
@@ -87,12 +95,7 @@ function copy() {
 </script>
 
 <template>
-  <ModalDialog
-    class="screenshot-dialog"
-    title="画像を書き出す"
-    size="large"
-    @dialog:close="() => emit('dialog:close')"
-  >
+  <ModalDialog class="screenshot-dialog" title="画像を書き出す" size="large" @dialog:close="close">
     <div class="preview-frame">
       <p v-if="shot.status === 'capturing'" class="capturing-text">画像を作っています…</p>
       <DialogError
@@ -102,12 +105,12 @@ function copy() {
       />
       <img v-else class="preview-image" :src="shot.url" :alt="`${title} の画像`" />
     </div>
-    <template #footer-start>
+    <template #footerStart>
       <ToggleSwitch
         v-if="legendAvailable"
         label="ループの説明を入れる"
         :checked="withLegend"
-        @update:checked="(checked) => (withLegend = checked)"
+        @update:checked="setWithLegend"
       />
     </template>
     <template #footer>

@@ -2,13 +2,17 @@
 import SvgIcon from "../primitives/SvgIcon.vue";
 
 const emit = defineEmits<{ "agent:stop": [] }>();
+
+function stop() {
+  emit("agent:stop");
+}
 </script>
 
 <template>
   <div class="agent-banner" role="status">
     <span class="running-badge" aria-hidden="true" />
     <span class="status-text">AI が図を変えています（編集不可）</span>
-    <button type="button" class="stop-button" @click="() => emit('agent:stop')">
+    <button type="button" class="stop-button" @click="stop">
       <SvgIcon name="stop" class="stop-icon" />
       停止
     </button>

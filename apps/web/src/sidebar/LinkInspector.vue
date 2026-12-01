@@ -44,6 +44,26 @@ function selectEnd(end: "from" | "to") {
   if (variable) editor.select({ kind: "variable", id: variable });
 }
 
+function selectFrom() {
+  selectEnd("from");
+}
+
+function selectTo() {
+  selectEnd("to");
+}
+
+function updatePolarity(polarity: Polarity) {
+  update({ polarity });
+}
+
+function updateDelay(delay: boolean) {
+  update({ delay: delay || undefined });
+}
+
+function updateDescription(description: string) {
+  update({ description: description || undefined }, `description:${id}`);
+}
+
 function resetCurvature() {
   update({ curvature: undefined });
   // 戻さないと、押したボタンが消えてフォーカスが失われる
@@ -53,9 +73,9 @@ function resetCurvature() {
 
 <template>
   <p class="route-buttons">
-    <button type="button" class="from-button" @click="() => selectEnd('from')">{{ from }}</button>
+    <button type="button" class="from-button" @click="selectFrom">{{ from }}</button>
     <SvgIcon class="arrow-icon" name="arrow-right" />
-    <button type="button" class="to-button" @click="() => selectEnd('to')">{{ to }}</button>
+    <button type="button" class="to-button" @click="selectTo">{{ to }}</button>
   </p>
   <fieldset class="polarity-field">
     <FieldLabel :id="polarityLabelId" as="legend">極性</FieldLabel>
@@ -64,7 +84,7 @@ function resetCurvature() {
       :options="POLARITY_OPTIONS"
       :value="link?.polarity"
       :disabled="!editor.editable"
-      @update:value="(polarity) => update({ polarity })"
+      @update:value="updatePolarity"
     >
       <template #icon="{ value }">
         <PolarityGlyph :polarity="value" />
@@ -82,7 +102,7 @@ function resetCurvature() {
     hint="影響が現れるまで時間がかかる関連に二重線を付けます"
     :checked="link?.delay ?? false"
     :disabled="!editor.editable"
-    @update:checked="(delay) => update({ delay: delay || undefined })"
+    @update:checked="updateDelay"
   />
   <TextField
     name="link-description"
@@ -91,9 +111,7 @@ function resetCurvature() {
     placeholder="なぜこの因果があると言えるか"
     multiline
     :readonly="!editor.editable"
-    @update:value="
-      (description) => update({ description: description || undefined }, `description:${id}`)
-    "
+    @update:value="updateDescription"
   />
   <!-- 曲がり具合を付ける操作が無いのに戻す操作を置くのは、以前の版や JSON で付いたものを戻す手段がここしか無いため -->
   <div v-if="editor.editable && customCurvature" class="reset-area">

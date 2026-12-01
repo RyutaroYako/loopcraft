@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
 
+defineSlots<{ default: () => unknown }>();
+
 const button = useTemplateRef<HTMLButtonElement>("button");
 
 defineExpose({ element: button });

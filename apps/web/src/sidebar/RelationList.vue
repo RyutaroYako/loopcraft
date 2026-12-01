@@ -11,6 +11,11 @@ const { title, empty, links, labelOf } = defineProps<{
 }>();
 
 const emit = defineEmits<{ "select:link": [id: LinkId] }>();
+
+// 引数を渡す関数をテンプレートに書かないのは、vize の vue/v-on-handler-style がメソッドの参照だけを許すため
+function selectLink(event: MouseEvent) {
+  emit("select:link", (event.currentTarget as HTMLButtonElement).value as LinkId);
+}
 </script>
 
 <template>
@@ -18,7 +23,7 @@ const emit = defineEmits<{ "select:link": [id: LinkId] }>();
     <FieldLabel as="p">{{ title }}</FieldLabel>
     <ul v-if="links.length > 0" class="link-list">
       <li v-for="link in links" :key="link.id" class="link-item">
-        <button type="button" class="link-button" @click="() => emit('select:link', link.id)">
+        <button type="button" class="link-button" :value="link.id" @click="selectLink">
           <PolarityGlyph :polarity="link.polarity" />
           <span class="label-text">{{ labelOf(link) }}</span>
         </button>

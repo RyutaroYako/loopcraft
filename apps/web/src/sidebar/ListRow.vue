@@ -1,11 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, useSlots, useTemplateRef } from "vue";
 
-const {
-  active,
-  index,
-  muted = false,
-} = defineProps<{
+const { active, index, muted } = defineProps<{
   active: boolean;
   index: number;
   muted?: boolean;
