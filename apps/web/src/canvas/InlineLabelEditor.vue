@@ -98,7 +98,7 @@ function onKeyDown(event: KeyboardEvent) {
       @compositionend="onCompositionEnd"
       @keydown="onKeyDown"
       @blur="onBlur"
-    >
+    />
   </foreignObject>
 </template>
 

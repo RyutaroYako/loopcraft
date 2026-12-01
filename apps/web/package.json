@@ -9,7 +9,6 @@
     "build": "vp build",
     "preview": "vp preview",
     "check:vue": "tsrs --runExternalCode --noEmit -p tsconfig.app.json",
-    "fmt:vue": "vize fmt --check \"src/**/*.vue\"",
     "lint:vue": "vize lint src --max-warnings 0"
   },
   "dependencies": {

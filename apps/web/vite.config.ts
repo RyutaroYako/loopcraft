@@ -6,9 +6,11 @@ export default defineConfig({
   base: "./",
   plugins: lazyPlugins(() => [vize()]),
   vue: {
-    linter: { preset: "opinionated" },
-    // 既定の並べ替えを使わないのは、class を先頭に置く書き方が崩れ、属性の順で読める役割が分からなくなるため
-    formatter: { attributeSortOrder: "as-written" },
+    linter: {
+      preset: "opinionated",
+      // 空要素を閉じない規則を切るのは、.vue も oxfmt で整形しており、oxfmt が <input> などに /> を付けるため
+      rules: { "vue/html-self-closing": "off" },
+    },
   },
   css: { transformer: "lightningcss" },
   test: {

@@ -73,7 +73,7 @@ function onCompositionEnd(event: CompositionEvent) {
       @input="onInput"
       @compositionend="onCompositionEnd"
       @focus="onFocus"
-    >
+    />
     <FieldHint v-if="hint">{{ hint }}</FieldHint>
   </label>
 </template>

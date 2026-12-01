@@ -103,7 +103,7 @@ function copy() {
         title="画像を作れませんでした"
         :errors="[shot.error]"
       />
-      <img v-else class="preview-image" :src="shot.url" :alt="`${title} の画像`">
+      <img v-else class="preview-image" :src="shot.url" :alt="`${title} の画像`" />
     </div>
     <template #footerStart>
       <ToggleSwitch

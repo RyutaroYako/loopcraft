@@ -68,7 +68,7 @@ function onSearch(event: Event) {
         placeholder="名前で絞り込む"
         :value="query"
         @input="onSearch"
-      >
+      />
     </label>
     <RowList v-if="visible.length > 0">
       <VariableListItem

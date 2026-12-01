@@ -31,7 +31,8 @@ function undo() {
       <p class="prompt-text">{{ turn.prompt }}</p>
       <div v-if="turn.selection" class="selection-area">
         <span class="selection-label"
-        >選んでいた{{ SELECTION_KIND_TEXT[turn.selection.kind] }}</span>
+          >選んでいた{{ SELECTION_KIND_TEXT[turn.selection.kind] }}</span
+        >
         <span class="selection-badge">{{ turn.selection.label }}</span>
       </div>
     </div>

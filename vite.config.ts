@@ -20,8 +20,6 @@ export default defineConfig({
     ignorePatterns: [
       // packages/core/scripts/generate-json-schema.ts の生成物
       "packages/core/loopcraft.schema.json",
-      // .vue を vize fmt に任せるのは、oxfmt が <input> などの空要素に /> を付け、vize の lint (vue/html-self-closing) とぶつかるため
-      "**/*.vue",
     ],
   },
   lint: {
