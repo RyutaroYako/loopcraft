@@ -13,17 +13,17 @@ catalog:
   # vitest と @vitest/* を最新にせず vite-plus が同梱する版に揃えるのは、ずれるとカバレッジの実行が止まるため
   "@vitest/browser-playwright": 5.1.1
   "@vitest/coverage-v8": 5.1.1
-  "@vizejs/vite-plugin": 0.797.0
+  "@vizejs/vite-plugin": 0.818.0
   lightningcss: 1.33.0
   modern-screenshot: 4.7.0
-  reka-ui: 2.11.0
+  reka-ui: 2.12.0
   # tsrs を最新にせず vite-plus が同梱する版に揃えるのは、vp check と check:vue で別の版の checker が型を見ないようにするため
   tsrs: 7.1.0-beta.tsrs4
   valibot: 1.5.0
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plus: 1.8.0
   vitest: 5.1.1
-  vize: 0.797.0
+  vize: 0.818.0
   vue: 3.5.46
 
 overrides:
