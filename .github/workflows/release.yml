@@ -35,7 +35,6 @@ jobs:
         id: plan
         run: node scripts/release-plan.ts
       - run: vp check
-      - run: vp exec --filter @loopcraft/web playwright install --with-deps chromium
       - run: vp test run --coverage
       # catalog: と workspace: を解決するため、npm ではなく pnpm で固める
       - name: Pack
