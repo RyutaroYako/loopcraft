@@ -284,13 +284,11 @@ describe("AI に図を変えさせる", () => {
     const { id } = lastTurn(await agent.finished());
     const after = await agent.diagram();
     const edited = { ...after, title: "画面で直した" };
+    const baseRevision = revisionOf(await readFile(agent.file, "utf8"));
     const [saved, undone] = await Promise.all([
       api(agent.server, "/api/document", {
         method: "PUT",
-        body: JSON.stringify({
-          diagram: edited,
-          baseRevision: revisionOf(await readFile(agent.file, "utf8")),
-        }),
+        body: JSON.stringify({ diagram: edited, baseRevision }),
       }),
       agent.post("undo", { turn: id }),
     ]);
