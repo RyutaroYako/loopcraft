@@ -9,40 +9,28 @@ savePrefix: ""
 
 catalog:
   "@resvg/resvg-js": 2.6.2
-  "@types/node": 26.6.11
+  "@types/node": 26.6.12
   # vitest と @vitest/* を最新にせず vite-plus が同梱する版に揃えるのは、ずれるとカバレッジの実行が止まるため
-  "@vitest/browser-playwright": 5.1.1
-  "@vitest/coverage-v8": 5.1.1
-  "@vizejs/vite-plugin": 0.818.0
+  "@vitest/browser-playwright": 5.1.2
+  "@vitest/coverage-v8": 5.1.2
+  "@vizejs/vite-plugin": 0.916.0
   lightningcss: 1.33.0
   modern-screenshot: 4.7.0
   reka-ui: 2.12.0
   # tsrs を最新にせず vite-plus が同梱する版に揃えるのは、vp check と apps/web の check で別の版の checker が型を見ないようにするため
-  tsrs: 7.1.0-beta.tsrs4
-  valibot: 1.5.0
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  vite-plus: 1.8.0
-  vitest: 5.1.1
-  vize: 0.818.0
-  vue: 3.5.46
+  tsrs: 7.1.0-rc.5
+  valibot: 1.6.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
+  vite-plus: 1.11.0
+  vitest: 5.1.2
+  vize: 0.916.0
+  vue: 3.5.47
 
-# vize の optional な依存でも TypeScript 7 を入れないのは、それを使う vize check を動かさず、型は tsrs で見るため
-ignoredOptionalDependencies:
-  - "@typescript/typescript-darwin-arm64"
-  - "@typescript/typescript-darwin-x64"
-  - "@typescript/typescript-linux-arm64"
-  - "@typescript/typescript-linux-x64"
-  - "@typescript/typescript-win32-arm64"
-  - "@typescript/typescript-win32-x64"
+# vize 0.916.0 は公開から 1 日たっておらず minimumReleaseAge にかかるが、信頼しているので、この版だけを除外する
+minimumReleaseAgeExclude:
+  - vize@0.916.0
+  - "@vizejs/*@0.916.0"
 
 overrides:
-  vite@*: "catalog:"
-  vitest@*: "catalog:"
-
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: "*"
-    vitest: "*"
+  # vize の optional な依存でも TypeScript 7 を入れないのは、それを使う vize check を動かさず、型は tsrs で見るため
+  "@typescript/typescript-*:optional": "-"

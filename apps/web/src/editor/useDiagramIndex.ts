@@ -21,6 +21,8 @@ export function useDiagramIndex(diagram: Readonly<Ref<Diagram>>) {
     () => new Set(links.value.map((link) => linkPairKey(link.from, link.to))),
   );
   const boxes = computed(() => {
+    // void を外して式文で読まないのは、依存に加えるためだけに読んで値を捨てていることが伝わらなくなるため
+    // oxlint-disable-next-line typescript/no-meaningless-void-operator
     void measureVersion.value;
     return computeBoxes(variables.value);
   });
